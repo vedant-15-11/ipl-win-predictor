@@ -79,6 +79,10 @@ model = Pipeline([
 model.fit(X_train, y_train)
 
 print("accuracy:", accuracy_score(y_test, model.predict(X_test)))
+from sklearn.metrics import log_loss, roc_auc_score
+prob = model.predict_proba(X_test)[:, 1]
+print("log loss:", log_loss(y_test, prob))
+print("roc auc:", roc_auc_score(y_test, prob))
 
 # save karo taaki app use kar sake
 pickle.dump(model, open("model.pkl", "wb"))
